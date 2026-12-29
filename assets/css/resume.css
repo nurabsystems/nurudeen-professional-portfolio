@@ -845,6 +845,21 @@ html[data-theme="dark"] .cta-buttons .btn-outline-primary:hover {
 
 }
 
+
+
+/* DSZak card tweaks */
+html[data-theme="dark"] .project-card .project-tags span,
+body.dark-theme .project-card .project-tags span {
+  background: rgba(96, 165, 250, 0.12);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+html[data-theme="dark"] .project-card p,
+body.dark-theme .project-card p {
+  color: #cbd5e1;
+}
+
 /* ==========================================================================
    RESUME LAYOUT: FIX WASTED VERTICAL SPACE
    ========================================================================== */

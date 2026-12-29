@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DSZak LMS Web + Mobile Case Study — Nurudeen AbdulSalam"
+    />
+    <meta name="author" content="Nurudeen AbdulSalam" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>DSZak LMS Case Study — NURAB Technology Solutions</title>
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/projects.css" />
+
+    <style>
+      /* Case Study Hero — theme-aware */
+      .cs-hero {
+        background: linear-gradient(135deg, #0f4c5c 0%, #1b7f79 100%);
+        color: #ffffff;
+        padding: 90px 0 70px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cs-hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.12) 0%,
+          rgba(0, 0, 0, 0) 70%
+        );
+        pointer-events: none;
+      }
+
+      .cs-hero::after {
+        content: "";
+        position: absolute;
+        bottom: -40%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(37, 99, 235, 0.35) 0%,
+          rgba(0, 0, 0, 0) 70%
+        );
+        pointer-events: none;
+      }
+
+      .cs-hero .container {
+        position: relative;
+        z-index: 1;
+      }
+      .cs-hero h1 {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .cs-hero .lead {
+        opacity: 0.92;
+      }
+      .cs-hero code {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+
+      .cs-hero .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(8px);
+        margin-bottom: 1rem;
+      }
+
+      .cs-hero .btn-light {
+        border-radius: 999px;
+        padding: 0.7rem 1.6rem;
+        font-weight: 600;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .cs-hero .btn-light:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Case Study Sections — theme-aware */
+      .cs-section {
+        padding: 64px 0;
+        background-color: var(--bg-section);
+        color: var(--text-main);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .cs-section.bg-light {
+        background-color: var(--bg-section) !important;
+      }
+
+      .cs-section .section-title {
+        color: var(--text-main);
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+      }
+
+      .cs-section p {
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+
+      /* Badges */
+      .cs-badge {
+        background: var(--badge-bg);
+        color: var(--badge-text);
+        border: 1px solid var(--badge-border);
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 999px;
+        display: inline-block;
+        margin: 4px;
+        font-size: 0.85rem;
+        backdrop-filter: blur(8px);
+      }
+
+      /* Architecture cards — theme-aware */
+      .cs-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        padding: 24px;
+        height: 100%;
+        backdrop-filter: blur(12px);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
+      }
+
+      .cs-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--accent-color);
+        box-shadow: 0 15px 35px var(--accent-glow);
+      }
+
+      .cs-card h5 {
+        color: var(--text-main);
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+      }
+
+      .cs-card p {
+        color: var(--text-muted);
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      /* Code block */
+      .cs-pre {
+        background: #0f1b20;
+        color: #d1e7dd;
+        padding: 18px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.9rem;
+        border: 1px solid #334155;
+      }
+
+      /* Live links buttons */
+      .cs-links .btn {
+        border-radius: 999px;
+        font-weight: 600;
+        padding: 0.65rem 1.4rem;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .cs-links .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Theme-aware outline buttons in the Live Demos section */
+      .cs-links .btn-outline-dark {
+        color: var(--text-main);
+        border-color: var(--card-border);
+        background: transparent;
+      }
+
+      .cs-links .btn-outline-dark:hover {
+        color: #ffffff;
+        background: var(--accent-color);
+        border-color: var(--accent-color);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress-container">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Top bar (same as projects.html) -->
+    <div class="top-bar d-none d-lg-block">
+      <div class="container">
+        <div class="top-bar-content">
+          <div class="top-left">
+            <span><i class="bi bi-envelope"></i> nurabsystems@gmail.com</span>
+            <span><i class="bi bi-telephone"></i> +234 803 710 6942</span>
+            <span><i class="bi bi-geo-alt"></i> Lagos, Nigeria</span>
+          </div>
+          <div class="top-right">
+            <a href="https://www.linkedin.com/in/nurudeen-abdulsalam-6b237b4b/"
+              ><i class="bi bi-linkedin"></i
+            ></a>
+            <a href="resume.html"><i class="bi bi-download"></i> Resume</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar (same as projects.html) -->
+    <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-main">NURAB</span>
+          <span class="brand-sub">Technology Solutions</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileMenu"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="about.html" class="nav-link">About</a>
+            </li>
+            <li class="nav-item">
+              <a href="projects.html" class="nav-link">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a href="services.html" class="nav-link">Services</a>
+            </li>
+            <li class="nav-item">
+              <a href="resume.html" class="nav-link">Resume</a>
+            </li>
+            <li class="nav-item">
+              <a href="contact.html" class="nav-link">Contact</a>
+            </li>
+          </ul>
+          <div class="navbar-actions">
+            <button id="themeToggle" class="theme-toggle-btn">
+              <i class="bi bi-moon-stars"></i>
+            </button>
+            <a href="contact.html" class="btn btn-primary">Hire Me</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+      <div class="offcanvas-header">
+        <h5>NURAB</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="resume.html" class="nav-link">Resume</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero -->
+      <section class="cs-hero text-center">
+        <div class="container">
+          <span
+            class="section-badge"
+            style="background: rgba(255, 255, 255, 0.2); color: #fff"
+            >Case Study • Finalist, Competitive Technical Assessment</span
+          >
+          <h1 class="display-5 mt-3">
+            DSZak LMS — Full-Stack Web + Mobile Prototype
+          </h1>
+          <p class="lead mt-3">
+            Shared <code style="color: #fff">/api/v1</code> backend • Symbolic
+            math (Nerdamer) • Idempotent submissions • Excel validation • React
+            Native APK via EAS
+          </p>
+          <a href="projects.html" class="btn btn-light btn-lg mt-3">
+            <i class="bi bi-arrow-left"></i> Back to Projects
+          </a>
+        </div>
+      </section>
+
+      <!-- Overview -->
+      <section class="cs-section">
+        <div class="container">
+          <h2 class="section-title">Overview</h2>
+          <p>
+            A production-style full-stack web and mobile prototype for a
+            mathematics learning platform, built independently for a multi-stage
+            competitive technical assessment. Reached the
+            <strong>final interview stage</strong> among a competitive pool of
+            applicants.
+          </p>
+          <p>
+            Demonstrates a single authoritative Node.js + MongoDB backend
+            serving both an Angular-style web UI and a React Native mobile app,
+            with server-side symbolic math grading, Excel import validation, and
+            idempotent mobile-safe submissions.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tech Stack -->
+      <section class="cs-section bg-light">
+        <div class="container">
+          <h2 class="section-title">Tech Stack</h2>
+          <div>
+            <span class="cs-badge">React + Vite</span>
+            <span class="cs-badge">Node.js + Express</span>
+            <span class="cs-badge">MongoDB</span>
+            <span class="cs-badge">Nerdamer</span>
+            <span class="cs-badge">KaTeX</span>
+            <span class="cs-badge">SheetJS</span>
+            <span class="cs-badge">React Native + Expo</span>
+            <span class="cs-badge">TypeScript</span>
+            <span class="cs-badge">EAS Build</span>
+            <span class="cs-badge">GitHub Actions</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture Highlights -->
+      <section class="cs-section">
+        <div class="container">
+          <h2 class="section-title">Architecture Highlights</h2>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="cs-card">
+                <h5>Shared <code>/api/v1</code> Backend</h5>
+                <p>
+                  One versioned Node.js + MongoDB API consumed by both web and
+                  mobile clients — no duplicate grading engines or databases.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="cs-card">
+                <h5>Symbolic Math (Nerdamer)</h5>
+                <p>
+                  Server-side equivalence: parses student and correct
+                  expressions, subtracts, simplifies; if difference is 0, the
+                  answer is correct.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="cs-card">
+                <h5>Idempotent Submissions</h5>
+                <p>
+                  Clients send an <code>Idempotency-Key</code>. Retries return
+                  the original response with <code>deduplicated: true</code> —
+                  no duplicate XP.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="cs-card">
+                <h5>Excel Import &amp; Validation</h5>
+                <p>
+                  SheetJS parses <code>.xlsx</code> in memory and flags missing
+                  answer keys before database insertion — protecting the admin
+                  workflow.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="cs-card">
+                <h5>React Native + EAS</h5>
+                <p>
+                  Installable Android APK built via EAS, with secure token
+                  storage, KaTeX math rendering, progress sync, and FCM
+                  notification readiness.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="cs-card">
+                <h5>Accessible UI</h5>
+                <p>
+                  ARIA labels, keyboard focus rings, role alerts, responsive
+                  layout, and mobile-safe scrolling.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Links -->
+      <section class="cs-section bg-light text-center">
+        <div class="container">
+          <h2 class="section-title">Live Demos &amp; Repositories</h2>
+          <div
+            class="d-flex flex-wrap justify-content-center gap-3 mt-3 cs-links"
+          >
+            <a
+              href="https://dszaak-demo.vercel.app"
+              target="_blank"
+              class="btn btn-primary px-4 py-2"
+            >
+              <i class="bi bi-globe"></i> Web Live Demo
+            </a>
+            <a
+              href="https://github.com/nurabsystems/dszaak-demo"
+              target="_blank"
+              class="btn btn-outline-dark px-4 py-2"
+            >
+              <i class="bi bi-github"></i> Web + Backend Repo
+            </a>
+            <a
+              href="https://github.com/nurabsystems/dszak-mobile"
+              target="_blank"
+              class="btn btn-outline-dark px-4 py-2"
+            >
+              <i class="bi bi-phone"></i> Mobile Repo
+            </a>
+            <a
+              href="https://expo.dev/accounts/nurabsystems/projects/dszak-mobile/builds/d767ab95-fb80-4fb1-9709-7e8d69188726"
+              target="_blank"
+              class="btn btn-success px-4 py-2"
+            >
+              <i class="bi bi-android2"></i> Download Android APK
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Idempotency Proof -->
+      <section class="cs-section">
+        <div class="container">
+          <h2 class="section-title">Idempotency Proof</h2>
+          <p>
+            Retries with the same <code>Idempotency-Key</code> return the
+            original result and do not duplicate XP or attempts.
+          </p>
+          <pre class="cs-pre">
+{
+  "attemptId": "1fc4c007-1cff-41f1-8a98-fb04697922ce",
+  "questionId": "Q-ALG-0001",
+  "mode": "typed",
+  "isCorrect": true,
+  "xpAwarded": 10,
+  "progress": { "xp": 10, "attempts": 1 },
+  "message": "Correct! Mathematically equivalent.",
+  "deduplicated": true
+}</pre
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (same as projects.html) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row gy-5">
+          <div class="col-lg-4">
+            <h3 class="footer-logo">NURAB</h3>
+            <p class="footer-desc">
+              Frontend Web Developer, Technology Solutions Architect,
+              Infrastructure Engineer and Technology Consultant.
+            </p>
+            <div class="footer-social">
+              <a href="https://github.com/nurabsystems?tab=repositories"
+                ><i class="bi bi-github"></i
+              ></a>
+              <a href="https://github.com/remotedevpro?tab=repositories"
+                ><i class="bi bi-github"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/nurudeen-abdulsalam-6b237b4b/"
+                ><i class="bi bi-linkedin"></i
+              ></a>
+              <a href="https://x.com/Nurudeen900"
+                ><i class="bi bi-twitter-x"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2">
+            <h5>Links</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="services.html">Services</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h5>Services</h5>
+            <ul>
+              <li>Full Stack Development</li>
+              <li>Frontend Development</li>
+              <li>Backend Development</li>
+              <li>IT Infrastructure</li>
+              <li>Technology Consulting</li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h5>Contact</h5>
+            <p>Lagos, Nigeria</p>
+            <p>+234 803 710 6942</p>
+            <p>nurabsystems@gmail.com</p>
+          </div>
+        </div>
+        <hr />
+        <div class="footer-bottom">
+          <p>© 2026 NURAB Technology Solutions. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/portfolio-script.js"></script>
+  </body>
+</html>
