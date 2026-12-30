@@ -118,7 +118,7 @@ a {
   background: #0f172a;
   color: white;
   font-size: 0.85rem;
-  padding: 0.65rem 0;
+ /* padding: 0.65rem 0;*/
 }
 
 .top-bar-content {
